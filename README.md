@@ -69,7 +69,6 @@ SVM and k-NN are the two starting models. They approach the problem in opposite 
 | Logistic Regression | Interpretable coefficients that show which factors drive recurrence | Assumes a mostly linear relationship |
 | Decision Tree | Human-readable rules a clinician could follow | Overfits easily on small data |
 | Random Forest | Usually more accurate than one tree; ranks feature importance | Less transparent than a single tree |
-| Naive Bayes | Fast, strong baseline for categorical features | Assumes the features are independent |
 | Gradient Boosting | Often the top performer on tabular data | More hyperparameters to tune |
 
 Published work on this dataset suggests SVM and logistic regression tend to perform best, while k-NN is weaker. We keep an open field rather than committing to one model early.
