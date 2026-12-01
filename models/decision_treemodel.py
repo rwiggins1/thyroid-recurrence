@@ -62,7 +62,7 @@ print("Testing patients:", len(X_test))
 # 4. Preprocess categorical features
 # --------------------------------------------------
 categorical_features = X.select_dtypes(
-    include=["object", "category"]
+    include=["object", "str", "category"]
 ).columns.tolist()
 
 numeric_features = X.select_dtypes(
@@ -110,7 +110,7 @@ cv = StratifiedKFold(
 grid_search = GridSearchCV(
     estimator=pipeline,
     param_grid=param_grid,
-    scoring="recall",
+    scoring="f1",
     cv=cv,
     n_jobs=-1,
     refit=True,
