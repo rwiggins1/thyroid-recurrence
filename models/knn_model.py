@@ -108,7 +108,7 @@ for k in k_values:
         X_train,
         y_train,
         cv=cv,
-        scoring="recall"
+        scoring="f1"
     )
 
     average_recall = scores.mean()
@@ -183,3 +183,29 @@ for name, model in models_to_compare.items():
     print(f"{name}:")
     print(f"  Average CV Recall: {scores.mean():.3f}")
     print(f"  CV Standard Deviation: {scores.std():.3f}")
+
+
+
+import numpy as np
+
+# Fit the PCA pipeline on training data
+pca_model = models_to_compare["With PCA"]
+pca_model.fit(X_train, y_train)
+
+# Access the fitted PCA transformation
+pca = pca_model.named_steps["pca"]
+
+# Display the number of components
+print("\n--- PCA Component Analysis ---")
+
+print("Components retained:", pca.n_components_)
+
+print(
+    "Total variance explained:",
+    round(pca.explained_variance_ratio_.sum() * 100, 2),
+    "%"
+)
+
+# Show how much variance each component explains
+for i, variance in enumerate(pca.explained_variance_ratio_):
+    print(f"PC{i+1}: {variance * 100:.2f}%")
